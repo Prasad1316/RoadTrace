@@ -15,5 +15,6 @@ Install the required Python packages (such as `ultralytics`, `opencv-python`, an
 ## Usage
 Run the demo script from your project directory with your input video path and desired output paths:
 ```bash
-python rundemo.py --input path/to/video.mp4 --output output_lanepulse.mp4
+python rundemo.py --input path/to/video.mp4 --output output_lanepulse.mp4 
+```
 ![LanePulse Demo](demo.gif)
