@@ -29,7 +29,7 @@ class TrackedHazard:
     confidence: float
     bbox_xyxy: tuple[float, float, float, float]
     bottom_center_norm: tuple[float, float]
-    # Higher value (~0.0 to 1.0+) means closer / larger bounding-box footprint in lower frame
+   
     proximity_score: float
     risk_level: str  # "LOW", "MEDIUM", "HIGH"
 
@@ -80,7 +80,7 @@ class LanePulseEngine:
 
         # Combine vertical road position (0=top, 1=bottom) and apparent size
         raw_score = 0.65 * bottom_y_norm + 0.35 * area_ratio
-        # Slight boost if object is near central lane corridor (x between 0.25 and 0.75)
+       
         in_center_corridor = (bottom_x_norm >= 0.25) & (bottom_x_norm <= 0.75)
         scores = np.where(in_center_corridor, raw_score * 1.15, raw_score)
         scores = np.clip(scores, 0.0, 1.5).astype(np.float32)
@@ -134,7 +134,7 @@ class LanePulseEngine:
             by_norm = float(box[3] / max(1, h))
             label = ROAD_CLASS_NAMES.get(int(cls_id), f"cls_{cls_id}")
 
-            # Store recent trajectory points (bottom center in pixels)
+            # Store recent trajectory points 
             pt = (int((box[0] + box[2]) * 0.5), int(box[3]))
             hist = self.track_history.setdefault(int(track_id), [])
             hist.append(pt)
@@ -191,7 +191,7 @@ class LanePulseEngine:
 
     def benchmark_inference(self, sample_frame: np.ndarray, runs: int = 25) -> dict[str, Any]:
         """Measures average latency and FPS on a single sample frame."""
-        # Warm-up run
+      
         _ = self.model.predict(sample_frame, imgsz=self.imgsz, verbose=False)
 
         t0 = time.perf_counter()
