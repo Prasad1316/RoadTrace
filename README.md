@@ -1,4 +1,4 @@
-# LanePulse
+#RoadTrace
 
 Real-time road-scene vehicle detection, multi-object tracking, motion trail rendering, and heuristic proximity/risk scoring with annotated video and structured JSON summaries.
 
